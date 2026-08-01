@@ -1,59 +1,125 @@
-# BaseAngular
+# Comandos
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.9.
+## Iniciar proyecto
+ng new angular-app
 
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
+## Componentes
+```
+ng generate component components/counter
+// o
+ng g c components/counter
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Guards
+Los guards sirven para proteger nuestras vistas
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+Para crear un guard usamos:
+```
+ng g guard guards/auth
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Ejemplo de guard:
+```
+import { inject } from '@angular/core';
 
-```bash
-ng generate --help
+import {
+  CanActivateFn,
+  Router
+} from '@angular/router';
+
+export const authGuard: CanActivateFn = (
+  route,
+  state
+) => {
+  const router = inject(Router);
+
+  const token = localStorage.getItem('token');
+
+  if (token) {
+    return true;
+  }
+
+  return router.createUrlTree(['/login']);
+};
 ```
 
-## Building
+Angular recomienda el uso de createUrlTree() en guards para las redirecciones.
 
-To build the project run:
+# Reactividad
 
-```bash
-ng build
+## Signals
+Variables sencillas reactivas:
+```
+import { signal } from '@angular/core';
+
+count = signal(0);
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+Uso en plantillas:
+```
+<h2>{{ title() }}</h2>
 ```
 
-## Running end-to-end tests
+## Computed
+Variables computadas en base a signals o calculos:
+```
+import { computed, signal } from '@angular/core';
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+count = signal(0);
+doubleCount = computed(() => this.count() * 2);
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Uso en plantillas:
+```
+<h3>Doble: {{ doubleCount() }}</h3>
+```
 
-## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+# Comunicacion de componentes
+
+## Recibir informacion
+```
+import { input } from '@angular/core';
+
+title = input.required<string>();
+```
+
+Uso en plantillas:
+```
+<app-counter title="Primer contador" />
+```
+
+## Emitir informacion
+```
+import { output, signal } from '@angular/core';
+
+countChanged = output<number>();
+count = signal(0);
+
+increment() {
+  this.count.update(value => value + 1);
+  this.countChanged.emit(this.count());
+}
+```
+
+En el componente que recibe el evento:
+```
+export class App {
+  onCountChanged(value: number) {
+    console.log(value);
+  }
+}
+```
+
+En su plantilla:
+```
+<app-counter
+  title="Primer contador"
+  (countChanged)="onCountChanged($event)"
+/>
+```
+
+Aqui se debe de usar $event para recibir el valor.
+
+
+

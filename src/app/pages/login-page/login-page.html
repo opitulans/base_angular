@@ -1,0 +1,44 @@
+<h1>Prueba intranet 2h</h1>
+<form [formGroup]="loginForm" (ngSubmit)="submit()">
+  <div>
+    <label for="username">Username</label>
+    <input type="text" formControlName="username" />
+
+    @if (loginForm.controls.username.touched && loginForm.controls.username.invalid) {
+      <div>
+        @if (loginForm.controls.username.errors?.['required']) {
+          <small>Username requerido</small>
+        }
+        @if (loginForm.controls.username.errors?.['minlength']) {
+          <small>Username minimo de 6</small>
+        }
+      </div>
+    }
+  </div>
+  <br />
+  <div>
+    <label for="password">Password</label>
+    <input type="password" formControlName="password" />
+    @if (loginForm.controls.password.touched && loginForm.controls.password.invalid) {
+      <div>
+        @if (loginForm.controls.password.errors?.['required']) {
+          <small>Password requerido</small>
+        }
+        @if (loginForm.controls.password.errors?.['minlength']) {
+          <small>Password minimo de 6</small>
+        }
+      </div>
+    }
+  </div>
+  <br />
+  @if (errorMessage()) {
+    <small>{{ errorMessage() }}</small>
+  }
+  <button type="submit" [disabled]="isLoading()">
+    @if (isLoading()) {
+      <span>Cargando...</span>
+    } @else {
+      <span>Login</span>
+    }
+  </button>
+</form>

@@ -1,0 +1,17 @@
+<p>{{ title() }}</p>
+<h2>{{ count() }}</h2>
+<h2>{{ doubleCount() }}</h2>
+<div>
+  @if (count() > 5) {
+    <p>Contador mayor a 5</p>
+  } @else {
+    <p>Contador menor a 5</p>
+  }
+</div>
+<div>
+  @for (user of users(); track user) {
+    <p>{{ user }}</p>
+  }
+</div>
+<button (click)="increment()">Incrementar</button>
+<button (click)="decrement()">Decrementar</button>
