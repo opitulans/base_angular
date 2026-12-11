@@ -2,13 +2,12 @@ import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../core/services/auth';
 import { Router } from '@angular/router';
-import { JsonPipe } from '@angular/common';
 import { AuthApiService } from '../../core/services/api/auth-api';
 import { firstValueFrom } from 'rxjs';
 
 @Component({
   selector: 'app-login-page',
-  imports: [ReactiveFormsModule, JsonPipe],
+  imports: [ReactiveFormsModule],
   templateUrl: './login-page.html',
   styleUrl: './login-page.scss',
 })

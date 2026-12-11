@@ -9,6 +9,11 @@ import { authGuard } from './guards/auth-guard';
 export const routes: Routes = [
   {
     path: '',
+    redirectTo: 'dashboard',
+    pathMatch: 'full',
+  },
+  {
+    path: '',
     component: DashboardLayout,
     canActivate: [authGuard],
     children: [
@@ -24,6 +29,7 @@ export const routes: Routes = [
   },
   {
     path: '',
+    canActivate: [authGuard],
     component: AuthLayout,
     children: [
       {

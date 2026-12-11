@@ -1,0 +1,27 @@
+.loginPage {
+  
+  animation-name: loginPage;
+  animation-duration: 2s;
+  animation-fill-mode: forwards;
+  background-image: url('/pexels.png');
+  background-size: cover;
+}
+
+.login {
+  &__page {
+    display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  }
+}
+
+@keyframes loginPage {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}

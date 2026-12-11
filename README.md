@@ -1,21 +1,29 @@
 # Comandos
 
 ## Iniciar proyecto
+```
+npm install -g @angular/cli
 ng new angular-app
-
-## Componentes
 ```
-ng generate component components/counter
+
+## Servidor de desarrollo
+```
+ng serve
+```
+
+## Generar Componentes
+```
+ng generate component <Nombre de la carpeta>/<Nombre del componente>
 // o
-ng g c components/counter
+ng g c <Nombre de la carpeta>/<Nombre del componente>
 ```
 
-## Guards
+## Generar Guards
 Los guards sirven para proteger nuestras vistas
 
 Para crear un guard usamos:
 ```
-ng g guard guards/auth
+ng g guard <Nombre de la carpeta>/<Nombre del guard>
 ```
 
 Ejemplo de guard:
@@ -44,6 +52,16 @@ export const authGuard: CanActivateFn = (
 ```
 
 Angular recomienda el uso de createUrlTree() en guards para las redirecciones.
+
+## Generar Interceptors
+```
+ng g interceptor <Nombre de la carpeta>/<Nombre del interceptor>
+```
+
+## Generar Servicios
+```
+ng g service <Nombre de la carpeta>/<Nombre del servicio>
+```
 
 # Reactividad
 
@@ -74,6 +92,18 @@ Uso en plantillas:
 <h3>Doble: {{ doubleCount() }}</h3>
 ```
 
+## Binding
+
+### Click
+```
+//Controller
+increment() {...}
+
+// Template
+<button (click)="increment()">
+  incrementar
+</button>
+```
 
 # Comunicacion de componentes
 
@@ -121,5 +151,28 @@ En su plantilla:
 
 Aqui se debe de usar $event para recibir el valor.
 
+# Flujos de control
+## Condicional
+```
+@if (count() > 5) {
+  <p>El contador es mayor a 5</p>
+} @else {
+  <p>El contador es pequeño</p>
+}
+```
 
+## Iterativo
+Tack identifica elementos unicos para evitar renderizar innecesariamente
+```
+// Controller
+users = signal([
+  'Juan',
+  'Pedro',
+  'Ana'
+]);
 
+// Template
+@for (user of users(); track user) {
+  <p>{{ user }}</p>
+}
+```
